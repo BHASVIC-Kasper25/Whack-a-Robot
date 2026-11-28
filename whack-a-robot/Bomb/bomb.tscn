@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bx5ubvwrk3ake"]
 
 [ext_resource type="Script" uid="uid://dvfg0re2eonu0" path="res://Bomb/Bomb.cs" id="1_u8wor"]
-[ext_resource type="Texture2D" uid="uid://bme4w5s615y22" path="res://Assets/Bomb template.png" id="2_u8wor"]
+[ext_resource type="Texture2D" uid="uid://btpgmfjxwaj8r" path="res://Assets/Bomb.png" id="2_jlc2p"]
 [ext_resource type="AudioStream" uid="uid://b3oyw55kt0tc5" path="res://Assets/Sound effect/mediumExplosion.mp3" id="3_jlc2p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ot7eb"]
@@ -11,9 +11,9 @@ size = Vector2(72, 73)
 script = ExtResource("1_u8wor")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=837860699]
-position = Vector2(-1.9073486e-06, -1.9073486e-06)
-scale = Vector2(0.34324634, 0.3533654)
-texture = ExtResource("2_u8wor")
+position = Vector2(-2.0000305, -9.000023)
+scale = Vector2(0.08666223, 0.089217074)
+texture = ExtResource("2_jlc2p")
 
 [node name="bombHitbox" type="Area2D" parent="." unique_id=324683826]
 

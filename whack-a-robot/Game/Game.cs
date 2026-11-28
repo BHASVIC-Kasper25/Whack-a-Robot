@@ -17,9 +17,11 @@ public partial class Game : Node2D
 	private double spawnTime=1.0f;
 	private double _spawnTimer=1.0f;
 
-	//Creates two arrays that contains the x and y coordiantes of each hole
-	Godot.Collections.Array<int> xCoo = [360, 570, 760];
-	Godot.Collections.Array<int> yCoo = [150, 330, 515];
+	//Creates the arrays that contains the x and y coordiantes of each hole
+	Godot.Collections.Array<int> topX = [372, 587, 777];
+	Godot.Collections.Array<int> middleX = [348, 587, 800];
+	Godot.Collections.Array<int> bottomX = [320, 587, 826];
+	Godot.Collections.Array<int> yCoo = [100, 285, 475];
 
 	
 	// Called when the node enters the scene tree for the first time.
@@ -72,6 +74,9 @@ public partial class Game : Node2D
 		//Random number for what type the object will be
 		int type=_rng.RandiRange(0,2);
 
+		//Creates an array with blank data to be replaced
+		Godot.Collections.Array<int> finalX = [0, 0, 0];
+
 		//Checks if the hole selected is empty or not
 		while(Global.Instance.xClear[holeNumX]==false && Global.Instance.yClear[holeNumY]==false)
 		{
@@ -80,21 +85,33 @@ public partial class Game : Node2D
 		}
 		Global.Instance.xClear[holeNumX]=false;
 		Global.Instance.yClear[holeNumY]=false;
-		//Global.Instance.robotX=holeNumX;
-		//Global.Instance.robotY=holeNumX;
+
+		//Selects which x coordinates will be used
+		if(holeNumY==0)
+		{
+			finalX=topX;
+		}
+		else if(holeNumY==1)
+		{
+			finalX=middleX;
+		}
+		else if(holeNumY==2)
+		{
+			finalX=bottomX;
+		}
 
 		//Selects what the new object will be. Has a 1/3 chance of being a bomb
 		if(type==1)
 		{
 			//Sets the position
-			bombTemp.Position=new Vector2(xCoo[holeNumX],yCoo[holeNumY]);
+			bombTemp.Position=new Vector2(finalX[holeNumX],yCoo[holeNumY]);
 			//Adds a bomb
 			AddChild(bombTemp);
 		}
 		else
 		{
 			//Sets the position
-			robotTemp.Position=new Vector2(xCoo[holeNumX],yCoo[holeNumY]);
+			robotTemp.Position=new Vector2(finalX[holeNumX],yCoo[holeNumY]);
 			//Adds a robot
 			AddChild(robotTemp);
 		}

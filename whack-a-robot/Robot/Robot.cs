@@ -7,7 +7,7 @@ public partial class Robot : CharacterBody2D
 	private double _killTimer=1.5; 
 	//Used to detect if the mouse is on top of robot 
 	private bool onRobot=false;
-
+	//Used for the robot's position
 	private int thisHoleNumX=0;
 	private int thisHoleNumY=0;
 	

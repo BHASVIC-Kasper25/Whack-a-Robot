@@ -18,7 +18,6 @@ public partial class Multiplier : CharacterBody2D
 	{
 		//Sets the sprite to be the same value of the multiplier
 		_animatedSprite.Frame=Global.Instance.multiplier;
-		//GD.Print(Global.Instance.multiplier);
 	}
 
 }
