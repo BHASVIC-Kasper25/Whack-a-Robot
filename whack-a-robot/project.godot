@@ -23,6 +23,7 @@ Global="*uid://c6bjfk64lcv1x"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+mouse_cursor/custom_image="uid://8a7sf75ca8ab"
 
 [dotnet]
 
