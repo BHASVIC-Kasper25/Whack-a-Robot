@@ -26,6 +26,7 @@ public partial class Robot : CharacterBody2D
 		if (Input.IsActionPressed("left_click") && onRobot==true)
 		{
 			robotClicked();
+			
 		}
 
 		//Checks if the _killTimer is greater than zero
